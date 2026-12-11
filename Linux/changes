@@ -1,0 +1,24 @@
+Prompt format: In non-home directories, ${GREEN}\w ↦ ${RESET} displays the full path followed by the ↦ symbol (e.g., /var/log ↦ ). If you want only the folder name instead of the full path, replace \w with \W.
+
+Readline binding: bind '"c": self-insert' is harmless, though c already defaults to self-insert unless previously remapped. Note that it will print a warning if ~/.bashrc is ever sourced in a non-interactive shell.
+  
+  cat << 'EOF' >> ~/.bashrc
+
+# Custom c alias for clear
+bind '"c": self-insert'
+alias c='clear'
+
+# Custom Green Prompt: ↦ in home directory, directory path otherwise
+set_custom_prompt() {
+    local GREEN='\[\e[0;32m\]'
+    local RESET='\[\e[0m\]'
+    if [ "$PWD" = "$HOME" ]; then
+        PS1="${GREEN}↦ ${RESET}"
+    else
+        PS1="${GREEN}\w ↦ ${RESET}"
+    fi
+}
+PROMPT_COMMAND=set_custom_prompt
+EOF
+
+  source ~/.bashrc
